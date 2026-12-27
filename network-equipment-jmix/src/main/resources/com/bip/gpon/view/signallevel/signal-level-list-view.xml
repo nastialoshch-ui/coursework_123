@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://signalLevelListView.title"
+      focusComponent="signalLevelsDataGrid">
+    <data>
+        <collection id="signalLevelsDc"
+                    class="com.bip.gpon.entity.SignalLevel">
+            <loader id="signalLevelsDl" readOnly="true"/>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createBtn" action="signalLevelsDataGrid.create"/>
+            <button id="readBtn" action="signalLevelsDataGrid.read"/>
+            <button id="refreshBtn" action="signalLevelsDataGrid.refresh"/>
+            <simplePagination id="pagination" dataLoader="signalLevelsDl"/>
+        </hbox>
+        <treeDataGrid id="signalLevelsDataGrid"
+                      width="100%"
+                      minHeight="20em"
+                      dataContainer="signalLevelsDc"
+                      columnReorderingAllowed="true"
+                      hierarchyProperty="parent">
+            <actions>
+                <action id="create" type="list_create"/>
+                <action id="read" type="list_read"/>
+                <action id="refresh" type="list_refresh"/>
+            </actions>
+            <columns resizable="true">
+                <column property="description"/>
+                <column property="level"/>
+            </columns>
+        </treeDataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectBtn" action="selectAction"/>
+            <button id="discardBtn" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>
